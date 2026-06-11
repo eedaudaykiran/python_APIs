@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APIs in Python — A Beginner's Complete Guide</title>
+    <style>
+        /* ── Tokens ── */
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #1c2330;
+            --border: #30363d;
+            --accent: #58a6ff;
+            --accent2: #3fb950;
+            --accent3: #f0883e;
+            --accent4: #bc8cff;
+            --accent5: #ff7b72;
+            --text: #c9d1d9;
+            --text-muted: #8b949e;
+            --text-bright: #f0f6fc;
+            --tag-bg: #21262d;
+            --warn-bg: #2d1d00;
+            --warn-border: #f0883e;
+            --tip-bg: #0d2217;
+            --tip-border: #3fb950;
+            --info-bg: #0d1a2e;
+            --info-border: #58a6ff;
+            --err-bg: #2d0d0d;
+            --err-border: #ff7b72;
+            --mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+            --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            --radius: 8px;
+        }
+
+        /* ── Reset & Base ── */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 15px;
+            line-height: 1.75;
+            min-height: 100vh;
+        }
+
+        /* ── Layout ── */
+        .wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px 80px;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            padding: 60px 0 48px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 48px;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 800;
+            color: var(--text-bright);
+            line-height: 1.15;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 28px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill {
+            background: var(--tag-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ── TOC ── */
+        .toc {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            margin-bottom: 48px;
+        }
+
+        .toc-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .toc ol {
+            padding-left: 20px;
+        }
+
+        .toc li {
+            margin: 4px 0;
+        }
+
+        .toc a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .toc a:hover {
+            color: var(--accent);
+        }
+
+        /* ── Sections ── */
+        section {
+            margin-bottom: 56px;
+            scroll-margin-top: 24px;
+        }
+
+        .section-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--accent2);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-bright);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-bright);
+            margin: 28px 0 10px;
+        }
+
+        h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent3);
+            margin: 20px 0 8px;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+
+        p {
+            margin-bottom: 14px;
+            color: var(--text);
+        }
+
+        strong {
+            color: var(--text-bright);
+        }
+
+        em {
+            color: var(--accent4);
+            font-style: normal;
+        }
+
+        /* ── Callout Boxes ── */
+        .callout {
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .callout-icon {
+            font-size: 16px;
+            margin-right: 6px;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            margin-bottom: 4px;
+            font-size: 12px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .callout p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .callout.tip {
+            background: var(--tip-bg);
+            border: 1px solid var(--tip-border);
+        }
+
+        .callout.tip .callout-title {
+            color: var(--accent2);
+        }
+
+        .callout.warn {
+            background: var(--warn-bg);
+            border: 1px solid var(--warn-border);
+        }
+
+        .callout.warn .callout-title {
+            color: var(--accent3);
+        }
+
+        .callout.info {
+            background: var(--info-bg);
+            border: 1px solid var(--info-border);
+        }
+
+        .callout.info .callout-title {
+            color: var(--accent);
+        }
+
+        .callout.error {
+            background: var(--err-bg);
+            border: 1px solid var(--err-border);
+        }
+
+        .callout.error .callout-title {
+            color: var(--accent5);
+        }
+
+        /* ── Analogy Block ── */
+        .analogy {
+            background: var(--surface2);
+            border-left: 3px solid var(--accent4);
+            border-radius: 0 var(--radius) var(--radius) 0;
+            padding: 14px 18px;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+
+        .analogy-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--accent4);
+            margin-bottom: 6px;
+        }
+
+        /* ── Code Blocks ── */
+        .code-wrap {
+            margin: 20px 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface2);
+            padding: 8px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-lang {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        .code-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        pre {
+            background: #0a0e14;
+            padding: 20px;
+            overflow-x: auto;
+            font-family: var(--mono);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        code {
+            font-family: var(--mono);
+        }
+
+        /* Inline code */
+        p code,
+        li code,
+        td code {
+            background: var(--tag-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 12px;
+            color: var(--accent3);
+        }
+
+        /* Syntax colouring (manual classes) */
+        .kw {
+            color: #ff7b72;
+        }
+
+        /* keyword */
+        .fn {
+            color: #d2a8ff;
+        }
+
+        /* function */
+        .st {
+            color: #a5d6ff;
+        }
+
+        /* string */
+        .cm {
+            color: #6e7681;
+            font-style: italic;
+        }
+
+        /* comment */
+        .nu {
+            color: #f8c555;
+        }
+
+        /* number */
+        .bi {
+            color: #ffa657;
+        }
+
+        /* builtin / attr */
+        .va {
+            color: #c9d1d9;
+        }
+
+        /* variable */
+        .op {
+            color: #ff7b72;
+        }
+
+        /* operator */
+
+        /* ── API Type Card ── */
+        .api-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin: 28px 0;
+            overflow: hidden;
+        }
+
+        .api-card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 20px;
+            background: var(--surface2);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .api-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .api-card-header h3 {
+            margin: 0;
+            font-size: 17px;
+        }
+
+        .api-card-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .api-card-body {
+            padding: 18px 20px;
+        }
+
+        .api-when {
+            display: inline-block;
+            background: var(--tag-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 11px;
+            padding: 2px 8px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        /* ── Comparison Table ── */
+        .tbl-wrap {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: var(--surface2);
+            color: var(--text-bright);
+            font-weight: 600;
+            text-align: left;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            font-size: 12px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background: #0d1219;
+        }
+
+        /* ── Mistake Block ── */
+        .mistake-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 16px 0;
+        }
+
+        @media (max-width: 620px) {
+            .mistake-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mistake-box {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .mistake-box-header {
+            padding: 6px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .mistake-box.bad .mistake-box-header {
+            background: var(--err-bg);
+            color: var(--accent5);
+            border-bottom: 1px solid var(--err-border);
+        }
+
+        .mistake-box.good .mistake-box-header {
+            background: var(--tip-bg);
+            color: var(--accent2);
+            border-bottom: 1px solid var(--tip-border);
+        }
+
+        .mistake-box pre {
+            border-radius: 0;
+            border: none;
+        }
+
+        /* ── Steps ── */
+        .steps {
+            list-style: none;
+            padding: 0;
+            counter-reset: step;
+        }
+
+        .steps li {
+            counter-increment: step;
+            display: flex;
+            gap: 14px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+
+        .steps li::before {
+            content: counter(step);
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            background: var(--accent);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        /* ── Footer ── */
+        .guide-footer {
+            border-top: 1px solid var(--border);
+            padding-top: 32px;
+            margin-top: 64px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ── Divider ── */
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+
+        <!-- ─── HERO ─── -->
+        <div class="hero">
+            <div class="hero-eyebrow">Complete Beginner's Guide</div>
+            <h1>APIs in <span>Python</span></h1>
+            <p class="hero-sub">Everything you need to go from "what's an API?" to confidently calling them in Python —
+                with no prior experience required.</p>
+            <div class="pill-row">
+                <span class="pill">🐍 Python</span>
+                <span class="pill">🌐 REST</span>
+                <span class="pill">⚡ GraphQL</span>
+                <span class="pill">🔔 Webhooks</span>
+                <span class="pill">📦 SOAP · gRPC · SDK</span>
+                <span class="pill">🔰 Beginner Friendly</span>
+            </div>
+        </div>
+
+        <!-- ─── TOC ─── -->
+        <div class="toc">
+            <div class="toc-title">📋 Table of Contents</div>
+            <ol>
+                <li><a href="#s-what">What is an API?</a></li>
+                <li><a href="#s-why">Why do we need APIs?</a></li>
+                <li><a href="#s-where">Where are APIs used?</a></li>
+                <li><a href="#s-when">When should you use an API?</a></li>
+                <li><a href="#s-who">Who uses APIs?</a></li>
+                <li><a href="#s-first">Your First API Call in Python</a></li>
+                <li><a href="#s-types">The 6 Types of APIs (with Code)</a></li>
+                <li><a href="#s-mistakes">Common Beginner Mistakes</a></li>
+                <li><a href="#s-concepts">Missing Pieces Every Beginner Needs</a></li>
+                <li><a href="#s-cheatsheet">Quick-Reference Cheat Sheet</a></li>
+            </ol>
+        </div>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 1 — WHAT
+  ══════════════════════════════════════════ -->
+        <section id="s-what">
+            <div class="section-label">The 5W Framework · What</div>
+            <h2>What is an API?</h2>
+
+            <p><strong>API</strong> stands for <em>Application Programming Interface</em>. Ignore the jargon for a
+                moment — let's use an analogy that makes it click immediately.</p>
+
+            <div class="analogy">
+                <div class="analogy-label">🍽️ Restaurant Analogy</div>
+                <p>Imagine you're sitting at a restaurant. You (the customer) want food from the kitchen. But you can't
+                    walk into the kitchen and cook it yourself — there are rules, equipment, and chefs you don't have
+                    access to.</p>
+                <p style="margin-top:8px;">So a <strong>waiter</strong> exists. You tell the waiter what you want. The
+                    waiter goes to the kitchen, relays your order, and comes back with your food. You never had to know
+                    <em>how</em> the food was made. You just knew what to ask for and got a result.</p>
+                <p style="margin-top:8px;"><strong>The waiter is the API.</strong> You are the client application. The
+                    kitchen is the server/service.</p>
+            </div>
+
+            <p>More formally: <strong>an API is a defined contract that lets two software programs talk to each
+                    other</strong>. One program asks for something (a <em>request</em>), and the other program responds
+                with the result (a <em>response</em>).</p>
+
+            <h3>Why does the contract matter?</h3>
+            <p>Without a defined contract, two programs speaking completely different "languages" couldn't communicate.
+                An API defines:</p>
+            <ul style="padding-left:20px;margin-bottom:14px;">
+                <li style="margin-bottom:6px;"><strong>What you can ask for</strong> (available endpoints or functions)
+                </li>
+                <li style="margin-bottom:6px;"><strong>How to ask for it</strong> (the format of the request)</li>
+                <li style="margin-bottom:6px;"><strong>What you'll get back</strong> (the format of the response)</li>
+                <li style="margin-bottom:6px;"><strong>What the rules are</strong> (authentication, rate limits, etc.)
+                </li>
+            </ul>
+
+            <div class="callout info">
+                <div class="callout-title"><span class="callout-icon">💡</span> Key Insight</div>
+                <p>An API is not a piece of software you download. It's a <strong>specification</strong> — a set of
+                    rules — that lets you use someone else's functionality without needing to know or own their code.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 2 — WHY
+  ══════════════════════════════════════════ -->
+        <section id="s-why">
+            <div class="section-label">The 5W Framework · Why</div>
+            <h2>Why do we need APIs?</h2>
+
+            <p>Consider what it would take to build a weather app <em>without</em> APIs. You'd need to:</p>
+            <ul style="padding-left:20px;margin-bottom:14px;">
+                <li style="margin-bottom:6px;">Deploy thousands of weather sensors across the globe</li>
+                <li style="margin-bottom:6px;">Build the satellite data processing infrastructure</li>
+                <li style="margin-bottom:6px;">Train meteorologists and build prediction models</li>
+                <li style="margin-bottom:6px;">Store and update petabytes of atmospheric data every hour</li>
+            </ul>
+
+            <p>That's clearly absurd. Instead, you <strong>call a weather API</strong>. The provider (OpenWeatherMap,
+                for example) already did all of that. You just ask, and they answer.</p>
+
+            <p>APIs solve three fundamental problems in software:</p>
+
+            <h3>Problem 1: Reinventing the wheel</h3>
+            <p>Payment processing, maps, authentication, SMS, machine translation — billions of dollars of R&D already
+                exists. APIs let any developer <strong>reuse this work instantly</strong> without rebuilding it.</p>
+
+            <h3>Problem 2: Crossing language and platform boundaries</h3>
+            <p>Your Python app might need to talk to a service written in Java, running on Linux, owned by a company in
+                another country. APIs create a <strong>universal language layer</strong> (usually JSON over HTTP) that
+                everyone can speak.</p>
+
+            <h3>Problem 3: Keeping things secure and controlled</h3>
+            <p>APIs let a service expose <em>only</em> what it chooses to expose. Google can let you search the web
+                without giving you access to their internal databases. You get the result, not the machinery.</p>
+
+            <div class="analogy">
+                <div class="analogy-label">🔌 Power Socket Analogy</div>
+                <p>You don't need to know how electricity is generated to plug in your laptop. The power socket is the
+                    API — a standard interface that hides enormous complexity behind a simple, safe connection point.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 3 — WHERE
+  ══════════════════════════════════════════ -->
+        <section id="s-where">
+            <div class="section-label">The 5W Framework · Where</div>
+            <h2>Where are APIs used?</h2>
+
+            <p>APIs are everywhere. Here are contexts you interact with daily — all powered by API calls happening
+                behind the scenes:</p>
+
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Everyday Action</th>
+                            <th>API Working Behind It</th>
+                            <th>What's Happening</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Logging in with Google</td>
+                            <td>Google OAuth API</td>
+                            <td>Your app asks Google "is this person really who they say?" without ever seeing your
+                                Google password</td>
+                        </tr>
+                        <tr>
+                            <td>Checking Uber's ETA</td>
+                            <td>Google Maps API + Uber's internal APIs</td>
+                            <td>Your phone gets live GPS data and traffic conditions from Google's servers</td>
+                        </tr>
+                        <tr>
+                            <td>Paying online</td>
+                            <td>Stripe / Razorpay / PayPal API</td>
+                            <td>The shop's website never touches your card — it hands you off to the payment provider's
+                                API</td>
+                        </tr>
+                        <tr>
+                            <td>Getting a WhatsApp OTP</td>
+                            <td>Twilio / Meta Business API</td>
+                            <td>The website calls an SMS API that routes a message to your phone</td>
+                        </tr>
+                        <tr>
+                            <td>Seeing weather in an app</td>
+                            <td>OpenWeatherMap API</td>
+                            <td>The app queries a weather server and displays the JSON response</td>
+                        </tr>
+                        <tr>
+                            <td>Searching on any website</td>
+                            <td>Elasticsearch / Algolia API</td>
+                            <td>Your search term is sent to a specialised search engine via API</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>In your own <strong>HireHub project</strong>, for example, you could use APIs to: send email
+                notifications (SendGrid API), verify phone numbers (Twilio API), parse resumes with AI (OpenAI API), or
+                embed a location picker (Google Maps API) — all without building any of those things yourself.</p>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 4 — WHEN
+  ══════════════════════════════════════════ -->
+        <section id="s-when">
+            <div class="section-label">The 5W Framework · When</div>
+            <h2>When should you use an API?</h2>
+
+            <p>Use an API when <strong>any of these are true</strong>:</p>
+            <ol style="padding-left:22px;margin-bottom:14px;">
+                <li style="margin-bottom:8px;"><strong>The data doesn't belong to you</strong> — stock prices, weather,
+                    maps, news, social media posts</li>
+                <li style="margin-bottom:8px;"><strong>The computation is expensive</strong> — machine translation,
+                    speech recognition, image analysis, route planning</li>
+                <li style="margin-bottom:8px;"><strong>The infrastructure is complex</strong> — payment processing, SMS
+                    delivery, email dispatch, push notifications</li>
+                <li style="margin-bottom:8px;"><strong>Someone already solved it better</strong> — authentication,
+                    search, geolocation, currency conversion</li>
+                <li style="margin-bottom:8px;"><strong>You need to integrate two systems</strong> — syncing your app
+                    with Slack, GitHub, Google Sheets, or a CRM</li>
+            </ol>
+
+            <div class="callout warn">
+                <div class="callout-title"><span class="callout-icon">⚠️</span> When NOT to use an API</div>
+                <p>If the data lives in your own database, use a database query — not an API. If the logic is simple and
+                    internal, write it yourself. APIs introduce latency, cost, and external dependencies; avoid them
+                    when you don't need them.</p>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 5 — WHO
+  ══════════════════════════════════════════ -->
+        <section id="s-who">
+            <div class="section-label">The 5W Framework · Who</div>
+            <h2>Who uses APIs?</h2>
+
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Who</th>
+                            <th>How They Use APIs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Frontend developers</strong></td>
+                            <td>Call REST APIs from JavaScript to fetch data and update the UI without page reloads</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Backend developers</strong></td>
+                            <td>Build APIs for their own apps, and consume third-party APIs for integrations</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Data scientists</strong></td>
+                            <td>Pull data from social media APIs, financial data APIs, and scientific data sources</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DevOps / SRE teams</strong></td>
+                            <td>Use cloud provider APIs (AWS, GCP, Azure) to automate infrastructure</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Business analysts</strong></td>
+                            <td>Use no-code tools like Zapier that chain APIs together without writing code</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Machines</strong></td>
+                            <td>Microservices talk to each other through internal APIs — no human involved at all</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>As a Python developer, you'll be doing all of these at different times. Let's start writing actual code.
+            </p>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 6 — FIRST API CALL
+  ══════════════════════════════════════════ -->
+        <section id="s-first">
+            <div class="section-label">Hands-On</div>
+            <h2>Your First API Call in Python</h2>
+
+            <h3>Step 0 — Understanding the vocabulary first</h3>
+            <p>Before writing code, let's understand the four terms you'll see everywhere:</p>
+
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Plain English</th>
+                            <th>Restaurant Equivalent</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Endpoint</strong></td>
+                            <td>The URL you call to get something specific</td>
+                            <td>A specific menu item: "I want the soup"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Request</strong></td>
+                            <td>The message you send to the API</td>
+                            <td>Your order to the waiter</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Response</strong></td>
+                            <td>The data the API sends back</td>
+                            <td>The waiter bringing your food</td>
+                        </tr>
+                        <tr>
+                            <td><strong>JSON</strong></td>
+                            <td>The standard format APIs use to send data</td>
+                            <td>The tray everything arrives on — a consistent, readable container</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Step 1 — Install the requests library</h3>
+            <p>Python's built-in <code>urllib</code> can make HTTP requests, but <code>requests</code> makes it
+                dramatically simpler. Install it once:</p>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Terminal</span>
+                    <span class="code-desc">Run this once in your project</span>
+                </div>
+                <pre>pip install requests</pre>
+            </div>
+
+            <h3>Step 2 — Understand HTTP methods</h3>
+            <p>APIs use HTTP "verbs" to signal what you want to do. You'll use these four constantly:</p>
+
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>HTTP Method</th>
+                            <th>What it does</th>
+                            <th>Real-world Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>GET</code></td>
+                            <td>Fetch / read data</td>
+                            <td>View a job listing on HireHub</td>
+                        </tr>
+                        <tr>
+                            <td><code>POST</code></td>
+                            <td>Create new data</td>
+                            <td>Submit a job application</td>
+                        </tr>
+                        <tr>
+                            <td><code>PUT / PATCH</code></td>
+                            <td>Update existing data</td>
+                            <td>Edit your profile information</td>
+                        </tr>
+                        <tr>
+                            <td><code>DELETE</code></td>
+                            <td>Remove data</td>
+                            <td>Delete a job posting</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Step 3 — The simplest possible API call</h3>
+            <p>We'll use <strong>JSONPlaceholder</strong> — a free, public fake REST API perfect for learning. No
+                sign-up or API key needed.</p>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Python</span>
+                    <span class="code-desc">hello_api.py — Your very first API call</span>
+                </div>
+                <pre><span class="kw">import</span> requests  <span class="cm"># Import the requests library (must be installed first)</span>
+
+<span class="cm"># ─── Step 1: Define the URL (endpoint) you want to call ───────────────────────</span>
+<span class="cm"># This URL points to a fake "todos" list — item #1</span>
+url = <span class="st">"https://jsonplaceholder.typicode.com/todos/1"</span>
+
+<span class="cm"># ─── Step 2: Send a GET request (like opening that URL in your browser) ───────</span>
+response = requests.<span class="fn">get</span>(url)
+
+<span class="cm"># ─── Step 3: Check if the request succeeded ───────────────────────────────────</span>
+<span class="cm"># HTTP status codes: 200 = OK, 404 = Not Found, 500 = Server Error</span>
+<span class="kw">print</span>(<span class="st">f"Status code: {response.status_code}"</span>)   <span class="cm"># Should print: 200</span>
+
+<span class="cm"># ─── Step 4: Convert the response body from JSON text into a Python dictionary ─</span>
+data = response.<span class="fn">json</span>()  <span class="cm"># .json() does the parsing automatically</span>
+
+<span class="cm"># ─── Step 5: Use the data just like any Python dictionary ─────────────────────</span>
+<span class="kw">print</span>(<span class="st">f"Task title: {data['title']}"</span>)
+<span class="kw">print</span>(<span class="st">f"Completed: {data['completed']}"</span>)
+<span class="kw">print</span>(<span class="st">f"Full response: {data}"</span>)</pre>
+            </div>
+
+            <div class="callout tip">
+                <div class="callout-title"><span class="callout-icon">✅</span> Expected Output</div>
+                <p>Status code: 200<br>Task title: delectus aut autem<br>Completed: False<br>Full response: {'userId':
+                    1, 'id': 1, 'title': 'delectus aut autem', 'completed': False}</p>
+            </div>
+
+            <h3>Step 4 — Always handle errors</h3>
+            <p>Networks fail, servers go down, URLs get mistyped. <strong>Never trust an API call to succeed.</strong>
+                Here's the right way to write it:</p>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Python</span>
+                    <span class="code-desc">safe_api_call.py — Production-ready pattern</span>
+                </div>
+                <pre><span class="kw">import</span> requests
+
+<span class="kw">def</span> <span class="fn">fetch_todo</span>(todo_id):
+    <span class="st">"""Fetch a single todo item by ID. Returns the data or None on failure."""</span>
+
+    url = <span class="st">f"https://jsonplaceholder.typicode.com/todos/{todo_id}"</span>
+
+    <span class="kw">try</span>:
+        <span class="cm"># timeout=5 means: if the server doesn't respond in 5 seconds, give up.</span>
+        <span class="cm"># Without a timeout, your program could hang forever waiting for a dead server.</span>
+        response = requests.<span class="fn">get</span>(url, timeout=<span class="nu">5</span>)
+
+        <span class="cm"># raise_for_status() automatically raises an exception for 4xx / 5xx errors.</span>
+        <span class="cm"># Without this, a 404 response would NOT raise an error — it would silently succeed!</span>
+        response.<span class="fn">raise_for_status</span>()
+
+        <span class="cm"># If we reach here, the request was successful</span>
+        <span class="kw">return</span> response.<span class="fn">json</span>()
+
+    <span class="kw">except</span> requests.exceptions.<span class="bi">HTTPError</span> <span class="kw">as</span> e:
+        <span class="cm"># Server responded but with an error code (404, 500, etc.)</span>
+        <span class="kw">print</span>(<span class="st">f"HTTP error: {e}"</span>)
+
+    <span class="kw">except</span> requests.exceptions.<span class="bi">ConnectionError</span>:
+        <span class="cm"># Could not reach the server at all (no internet, wrong URL, etc.)</span>
+        <span class="kw">print</span>(<span class="st">"Connection failed. Check your internet connection."</span>)
+
+    <span class="kw">except</span> requests.exceptions.<span class="bi">Timeout</span>:
+        <span class="cm"># Server took longer than 5 seconds to respond</span>
+        <span class="kw">print</span>(<span class="st">"Request timed out. The server may be slow or down."</span>)
+
+    <span class="kw">return</span> <span class="kw">None</span>  <span class="cm"># Return None to signal failure to the caller</span>
+
+
+<span class="cm"># ── Main program ──────────────────────────────────────────────────────────────</span>
+todo = <span class="fn">fetch_todo</span>(<span class="nu">1</span>)
+
+<span class="kw">if</span> todo:
+    <span class="kw">print</span>(<span class="st">f"✅ Got todo: {todo['title']}"</span>)
+<span class="kw">else</span>:
+    <span class="kw">print</span>(<span class="st">"❌ Could not retrieve the todo item."</span>)</pre>
+            </div>
+
+            <h3>Step 5 — Sending data with POST</h3>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Python</span>
+                    <span class="code-desc">post_request.py — Creating data via API</span>
+                </div>
+                <pre><span class="kw">import</span> requests
+
+<span class="cm"># ─── Data you want to send ────────────────────────────────────────────────────</span>
+<span class="cm"># This is a Python dictionary — requests will convert it to JSON automatically</span>
+new_post = {
+    <span class="st">"title"</span>: <span class="st">"My First Job Posting"</span>,
+    <span class="st">"body"</span>: <span class="st">"We are looking for a Python developer in Hyderabad."</span>,
+    <span class="st">"userId"</span>: <span class="nu">1</span>
+}
+
+<span class="cm"># ─── Send the POST request ────────────────────────────────────────────────────</span>
+response = requests.<span class="fn">post</span>(
+    <span class="st">"https://jsonplaceholder.typicode.com/posts"</span>,
+    json=new_post,       <span class="cm"># Use json= to auto-serialize the dict AND set Content-Type header</span>
+    timeout=<span class="nu">5</span>
+)
+
+<span class="cm"># ─── Check what the server created ───────────────────────────────────────────</span>
+<span class="kw">print</span>(<span class="st">f"Status: {response.status_code}"</span>)   <span class="cm"># 201 = Created (success for POST)</span>
+created = response.<span class="fn">json</span>()
+<span class="kw">print</span>(<span class="st">f"New post ID: {created['id']}"</span>)
+<span class="kw">print</span>(<span class="st">f"Title: {created['title']}"</span>)</pre>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 7 — 6 TYPES
+  ══════════════════════════════════════════ -->
+        <section id="s-types">
+            <div class="section-label">API Types</div>
+            <h2>The 6 Types of APIs (with Code)</h2>
+
+            <p>Not all APIs work the same way. Here are the six types you'll encounter, in roughly the order you're
+                likely to meet them as a beginner.</p>
+
+            <!-- ── REST ── -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-badge" style="background:#0d2b4e;">🌐</div>
+                    <div>
+                        <h3>1. REST API</h3>
+                        <div class="api-card-meta">Representational State Transfer · The most common type on the web
+                        </div>
+                    </div>
+                </div>
+                <div class="api-card-body">
+                    <p><strong>What it is:</strong> REST is a set of design principles (not a standard) for building web
+                        APIs. Data is accessed via URLs, and HTTP methods (GET, POST, PUT, DELETE) indicate the action.
+                        Responses are almost always JSON.</p>
+
+                    <p><strong>Think of it as:</strong> A filing cabinet where each drawer (URL) has a label, you pull
+                        specific drawers to read files, and you put files back using a defined process.</p>
+
+                    <p><strong>Use it when:</strong></p>
+                    <span class="api-when">You're building a web/mobile app</span>
+                    <span class="api-when">You need simple CRUD operations</span>
+                    <span class="api-when">Your team uses different languages</span>
+                    <span class="api-when">You want broad tooling support</span>
+
+                    <p style="margin-top:12px;"><strong>Real-world use:</strong> The GitHub API, Twitter API, Stripe
+                        API, your own HireHub backend API — virtually all public APIs are REST.</p>
+
+                    <div class="code-wrap">
+                        <div class="code-header">
+                            <span class="code-lang">Python</span>
+                            <span class="code-desc">Calling GitHub's REST API — list public repos for a user</span>
+                        </div>
+                        <pre><span class="kw">import</span> requests
+
+username = <span class="st">"torvalds"</span>  <span class="cm"># Linus Torvalds — creator of Linux</span>
+
+<span class="cm"># GitHub's REST API endpoint for user repositories</span>
+url = <span class="st">f"https://api.github.com/users/{username}/repos"</span>
+
+<span class="cm"># Headers tell the server what format you expect back</span>
+headers = {
+    <span class="st">"Accept"</span>: <span class="st">"application/vnd.github.v3+json"</span>
+}
+
+response = requests.<span class="fn">get</span>(url, headers=headers, timeout=<span class="nu">10</span>)
+response.<span class="fn">raise_for_status</span>()
+
+repos = response.<span class="fn">json</span>()  <span class="cm"># This is a list of dictionaries</span>
+
+<span class="cm"># Print the first 5 repo names and their star counts</span>
+<span class="kw">for</span> repo <span class="kw">in</span> repos[:<span class="nu">5</span>]:
+    <span class="kw">print</span>(<span class="st">f"⭐ {repo['stargazers_count']:,}  —  {repo['name']}"</span>)</pre>
+                    </div>
+
+                    <div class="callout info">
+                        <div class="callout-title"><span class="callout-icon">📌</span> REST Status Codes to Memorise
+                        </div>
+                        <p><strong>200 OK</strong> — success · <strong>201 Created</strong> — new resource made ·
+                            <strong>400 Bad Request</strong> — your request has an error · <strong>401
+                                Unauthorized</strong> — missing/wrong API key · <strong>403 Forbidden</strong> — you
+                            don't have permission · <strong>404 Not Found</strong> — resource doesn't exist ·
+                            <strong>429 Too Many Requests</strong> — you've hit the rate limit · <strong>500 Internal
+                                Server Error</strong> — the server crashed</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── GraphQL ── -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-badge" style="background:#2d0e4a;">⚡</div>
+                    <div>
+                        <h3>2. GraphQL API</h3>
+                        <div class="api-card-meta">Graph Query Language · Ask for exactly what you need</div>
+                    </div>
+                </div>
+                <div class="api-card-body">
+                    <p><strong>What it is:</strong> GraphQL is a query language for APIs where you describe exactly what
+                        data you want and the server returns precisely that — nothing more, nothing less. All requests
+                        go to a single endpoint.</p>
+
+                    <div class="analogy">
+                        <div class="analogy-label">🍕 Custom Pizza Analogy</div>
+                        <p>REST is like ordering from a fixed menu — you get the "Burger Combo" and receive fries,
+                            drink, and a toy whether you want them or not. GraphQL is like a custom order: "I want only
+                            the burger, no bun, extra cheese." You get exactly that and pay for only what you ordered.
+                        </p>
+                    </div>
+
+                    <p><strong>Use it when:</strong></p>
+                    <span class="api-when">Mobile apps with limited bandwidth</span>
+                    <span class="api-when">Complex, deeply nested data</span>
+                    <span class="api-when">You'd otherwise make many REST calls</span>
+                    <span class="api-when">GitHub v4, Shopify, Facebook API</span>
+
+                    <div class="code-wrap">
+                        <div class="code-header">
+                            <span class="code-lang">Python</span>
+                            <span class="code-desc">Calling GitHub's GraphQL API — get specific fields only</span>
+                        </div>
+                        <pre><span class="kw">import</span> requests
+
+<span class="cm"># GraphQL uses a single endpoint — always POST, even for reading data</span>
+url = <span class="st">"https://api.github.com/graphql"</span>
+
+<span class="cm"># The "query" tells GraphQL exactly which fields you want</span>
+<span class="cm"># This is the power of GraphQL: no wasted data transfer</span>
+query = <span class="st">"""
+{
+  repository(owner: "django", name: "django") {
+    name
+    description
+    stargazerCount
+    primaryLanguage {
+      name
+    }
+  }
+}
+"""</span>
+
+<span class="cm"># You need a GitHub token for GraphQL (create one at github.com/settings/tokens)</span>
+headers = {<span class="st">"Authorization"</span>: <span class="st">"Bearer YOUR_GITHUB_TOKEN"</span>}
+
+<span class="cm"># Note: GraphQL always uses POST, and sends the query in the request body</span>
+response = requests.<span class="fn">post</span>(
+    url,
+    json={<span class="st">"query"</span>: query},   <span class="cm"># Wrap the query string in a dict with key "query"</span>
+    headers=headers,
+    timeout=<span class="nu">10</span>
+)
+
+data = response.<span class="fn">json</span>()
+
+<span class="cm"># GraphQL wraps all results under data → (your query structure)</span>
+repo = data[<span class="st">"data"</span>][<span class="st">"repository"</span>]
+<span class="kw">print</span>(<span class="st">f"Repo: {repo['name']}"</span>)
+<span class="kw">print</span>(<span class="st">f"Stars: {repo['stargazerCount']:,}"</span>)
+<span class="kw">print</span>(<span class="st">f"Language: {repo['primaryLanguage']['name']}"</span>)
+<span class="kw">print</span>(<span class="st">f"Description: {repo['description']}"</span>)</pre>
+                    </div>
+
+                    <div class="callout warn">
+                        <div class="callout-title"><span class="callout-icon">⚠️</span> GraphQL Beginner Gotcha</div>
+                        <p>GraphQL <strong>always returns HTTP 200</strong> — even when your query has errors! You must
+                            check <code>data["errors"]</code> in the response separately. Don't assume 200 means
+                            success.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Webhooks ── -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-badge" style="background:#0d2917;">🔔</div>
+                    <div>
+                        <h3>3. Webhook API</h3>
+                        <div class="api-card-meta">Reverse API · The server calls YOU instead</div>
+                    </div>
+                </div>
+                <div class="api-card-body">
+                    <p><strong>What it is:</strong> A webhook flips the API model. Instead of <em>you</em> repeatedly
+                        asking "did anything happen yet?", <em>the server</em> notifies your app the moment something
+                        happens. You register a URL, and the server sends POST requests to that URL as events occur.</p>
+
+                    <div class="analogy">
+                        <div class="analogy-label">📦 Delivery Analogy</div>
+                        <p>REST is like calling the courier company every hour asking "is my package delivered yet?" A
+                            Webhook is the courier ringing your doorbell the moment they arrive. You get notified only
+                            when it matters.</p>
+                    </div>
+
+                    <p><strong>Use it when:</strong></p>
+                    <span class="api-when">Payment confirmation (Stripe, Razorpay)</span>
+                    <span class="api-when">GitHub push events</span>
+                    <span class="api-when">Real-time order status updates</span>
+                    <span class="api-when">Slack bot notifications</span>
+
+                    <div class="code-wrap">
+                        <div class="code-header">
+                            <span class="code-lang">Python (Django)</span>
+                            <span class="code-desc">Receiving a webhook from a payment provider</span>
+                        </div>
+                        <pre><span class="cm"># In your Django views.py</span>
+<span class="cm"># This is the URL you'd give to Razorpay/Stripe as your "webhook endpoint"</span>
+
+<span class="kw">import</span> json
+<span class="kw">from</span> django.http <span class="kw">import</span> JsonResponse
+<span class="kw">from</span> django.views.decorators.csrf <span class="kw">import</span> csrf_exempt
+<span class="kw">from</span> django.views.decorators.http <span class="kw">import</span> require_POST
+
+<span class="bi">@csrf_exempt</span>   <span class="cm"># Webhooks come from external servers, not your browser</span>
+<span class="bi">@require_POST</span>  <span class="cm"># Only accept POST requests</span>
+<span class="kw">def</span> <span class="fn">payment_webhook</span>(request):
+    <span class="cm"># The payment provider sends JSON in the request body</span>
+    payload = json.<span class="fn">loads</span>(request.body)
+
+    <span class="cm"># Check what type of event this is</span>
+    event_type = payload.<span class="fn">get</span>(<span class="st">"event"</span>)
+
+    <span class="kw">if</span> event_type == <span class="st">"payment.success"</span>:
+        order_id = payload[<span class="st">"payload"</span>][<span class="st">"order_id"</span>]
+        amount   = payload[<span class="st">"payload"</span>][<span class="st">"amount"</span>]
+
+        <span class="cm"># Update your database to mark the order as paid</span>
+        <span class="fn">mark_order_as_paid</span>(order_id, amount)
+
+        <span class="kw">print</span>(<span class="st">f"✅ Order {order_id} paid: ₹{amount / 100}"</span>)  <span class="cm"># Amount is in paise</span>
+
+    <span class="cm"># ALWAYS respond with 200 OK quickly!</span>
+    <span class="cm"># If you take too long, the provider will retry, causing duplicate processing.</span>
+    <span class="kw">return</span> <span class="fn">JsonResponse</span>({<span class="st">"status"</span>: <span class="st">"received"</span>})</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Library / SDK ── -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-badge" style="background:#1a1300;">📦</div>
+                    <div>
+                        <h3>4. Library / SDK API</h3>
+                        <div class="api-card-meta">Local API · Functions you import and call directly</div>
+                    </div>
+                </div>
+                <div class="api-card-body">
+                    <p><strong>What it is:</strong> This is the "API" you're most familiar with, even if you didn't call
+                        it that. When you <code>import requests</code> and call <code>requests.get()</code>, you're
+                        using the <code>requests</code> library's API. No HTTP involved — it's just functions and
+                        classes in code you've installed.</p>
+
+                    <p>An SDK (Software Development Kit) is a library built specifically to wrap a web API — for
+                        example, the <code>openai</code> Python SDK is a library that handles the HTTP calls to OpenAI's
+                        REST API for you.</p>
+
+                    <p><strong>Use it when:</strong></p>
+                    <span class="api-when">Provider offers an official SDK</span>
+                    <span class="api-when">You want simpler, cleaner code</span>
+                    <span class="api-when">The SDK handles auth/retries/errors</span>
+
+                    <div class="code-wrap">
+                        <div class="code-header">
+                            <span class="code-lang">Python</span>
+                            <span class="code-desc">Using the OpenAI SDK — same result as REST but much simpler</span>
+                        </div>
+                        <pre><span class="cm"># pip install openai</span>
+<span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+<span class="cm"># The SDK creates a client object that handles HTTP, auth, retries for you</span>
+client = <span class="fn">OpenAI</span>(api_key=<span class="st">"your-api-key-here"</span>)
+
+<span class="cm"># This single function call does a POST to /v1/chat/completions internally</span>
+<span class="cm"># — but you don't have to think about that at all</span>
+response = client.chat.completions.<span class="fn">create</span>(
+    model=<span class="st">"gpt-4o"</span>,
+    messages=[
+        {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: <span class="st">"Suggest 3 skills for a Python junior dev's resume"</span>}
+    ]
+)
+
+<span class="cm"># Extract the text from the response object</span>
+answer = response.choices[<span class="nu">0</span>].message.content
+<span class="kw">print</span>(answer)</pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── SOAP ── -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-badge" style="background:#1a0a00;">🧼</div>
+                    <div>
+                        <h3>5. SOAP API</h3>
+                        <div class="api-card-meta">Simple Object Access Protocol · The enterprise veteran</div>
+                    </div>
+                </div>
+                <div class="api-card-body">
+                    <p><strong>What it is:</strong> SOAP is an older, stricter protocol for APIs. It uses XML (not
+                        JSON), follows rigid message structures, and comes with built-in standards for security,
+                        transactions, and error handling. Common in banking, healthcare, and government systems built
+                        before REST became dominant.</p>
+
+                    <p><strong>Use it when:</strong></p>
+                    <span class="api-when">Integrating with legacy enterprise systems</span>
+                    <span class="api-when">Bank or insurance SOAP endpoints</span>
+                    <span class="api-when">You have no choice (the provider only offers SOAP)</span>
+
+                    <div class="code-wrap">
+                        <div class="code-header">
+                            <span class="code-lang">Python</span>
+                            <span class="code-desc">Calling a SOAP API using zeep — pip install zeep</span>
+                        </div>
+                        <pre><span class="cm"># pip install zeep</span>
+<span class="cm"># zeep is the most popular Python SOAP library</span>
+<span class="kw">from</span> zeep <span class="kw">import</span> Client
+
+<span class="cm"># SOAP APIs are described by a WSDL file (Web Services Description Language)</span>
+<span class="cm"># This URL points to a free demo SOAP service for number conversion</span>
+wsdl = <span class="st">"http://www.dataaccess.com/webservicesserver/numberconversion.wso?WSDL"</span>
+
+<span class="cm"># zeep reads the WSDL and automatically knows what methods are available</span>
+client = <span class="fn">Client</span>(wsdl)
+
+<span class="cm"># Call a SOAP "operation" (equivalent of an endpoint)</span>
+<span class="cm"># NumberToWords converts a number to its English word form</span>
+result = client.service.<span class="fn">NumberToWords</span>(ubiNum=<span class="nu">42</span>)
+
+<span class="kw">print</span>(<span class="st">f"42 in words: {result}"</span>)   <span class="cm"># forty two</span></pre>
+                    </div>
+
+                    <div class="callout info">
+                        <div class="callout-title"><span class="callout-icon">📌</span> SOAP vs REST — One-liner</div>
+                        <p>SOAP is like sending a certified legal letter with a specific required format and return
+                            receipt. REST is like sending a text message. Both deliver information; REST is just much
+                            more casual and flexible.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── gRPC ── -->
+            <div class="api-card">
+                <div class="api-card-header">
+                    <div class="api-badge" style="background:#0f0d1f;">🚀</div>
+                    <div>
+                        <h3>6. gRPC API</h3>
+                        <div class="api-card-meta">Google Remote Procedure Call · Built for speed between services</div>
+                    </div>
+                </div>
+                <div class="api-card-body">
+                    <p><strong>What it is:</strong> gRPC (created by Google) lets you call functions on a remote server
+                        as if they were local functions in your own code. It uses Protocol Buffers (binary format, not
+                        JSON) and HTTP/2, making it significantly faster than REST for internal service-to-service
+                        communication.</p>
+
+                    <div class="analogy">
+                        <div class="analogy-label">📞 Phone Call Analogy</div>
+                        <p>REST is like exchanging letters (text, readable by anyone). gRPC is like a phone call —
+                            faster, real-time, but you need to be on the same protocol to communicate. Great for your
+                            own internal services; not ideal for public APIs.</p>
+                    </div>
+
+                    <p><strong>Use it when:</strong></p>
+                    <span class="api-when">Microservices talking to each other</span>
+                    <span class="api-when">High-performance internal systems</span>
+                    <span class="api-when">Real-time streaming data</span>
+                    <span class="api-when">Low-latency is critical</span>
+
+                    <div class="code-wrap">
+                        <div class="code-header">
+                            <span class="code-lang">Python</span>
+                            <span class="code-desc">gRPC client skeleton — concept demonstration</span>
+                        </div>
+                        <pre><span class="cm"># pip install grpcio grpcio-tools</span>
+<span class="cm"># gRPC requires a .proto file that defines the service (like a WSDL for SOAP)</span>
+
+<span class="cm"># ── helloworld_pb2 is generated from the .proto file ──────────────────────────</span>
+<span class="kw">import</span> grpc
+<span class="kw">import</span> helloworld_pb2        <span class="cm"># Auto-generated from your .proto file</span>
+<span class="kw">import</span> helloworld_pb2_grpc   <span class="cm"># Auto-generated stubs for the client</span>
+
+<span class="kw">def</span> <span class="fn">run</span>():
+    <span class="cm"># Create a channel — a connection to the gRPC server</span>
+    <span class="kw">with</span> grpc.<span class="fn">insecure_channel</span>(<span class="st">"localhost:50051"</span>) <span class="kw">as</span> channel:
+
+        <span class="cm"># Create a stub — this is the client object that exposes remote methods</span>
+        stub = helloworld_pb2_grpc.<span class="fn">GreeterStub</span>(channel)
+
+        <span class="cm"># Call a remote method as if it were a local function call!</span>
+        response = stub.<span class="fn">SayHello</span>(
+            helloworld_pb2.<span class="fn">HelloRequest</span>(name=<span class="st">"HireHub"</span>)
+        )
+
+        <span class="kw">print</span>(<span class="st">f"Server replied: {response.message}"</span>)
+
+<span class="fn">run</span>()</pre>
+                    </div>
+
+                    <div class="callout tip">
+                        <div class="callout-title"><span class="callout-icon">🎯</span> As a Junior Dev</div>
+                        <p>Focus on REST APIs and Library/SDK APIs — you'll use these 95% of the time. GraphQL and
+                            Webhooks come next. SOAP is something you'll deal with only when a client forces you to.
+                            gRPC is worth learning when you move into backend/microservices work.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Comparison Table ── -->
+            <h3>Side-by-Side Comparison</h3>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>API Type</th>
+                            <th>Data Format</th>
+                            <th>Transport</th>
+                            <th>Best For</th>
+                            <th>Complexity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>REST</strong></td>
+                            <td>JSON</td>
+                            <td>HTTP/1.1</td>
+                            <td>Public APIs, web/mobile apps</td>
+                            <td>⭐ Low</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GraphQL</strong></td>
+                            <td>JSON</td>
+                            <td>HTTP/1.1</td>
+                            <td>Complex data needs, mobile</td>
+                            <td>⭐⭐ Medium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Webhook</strong></td>
+                            <td>JSON</td>
+                            <td>HTTP POST</td>
+                            <td>Event-driven notifications</td>
+                            <td>⭐⭐ Medium</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Library/SDK</strong></td>
+                            <td>Native objects</td>
+                            <td>In-process</td>
+                            <td>Integrating provider SDKs</td>
+                            <td>⭐ Low</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SOAP</strong></td>
+                            <td>XML</td>
+                            <td>HTTP/SMTP</td>
+                            <td>Legacy enterprise systems</td>
+                            <td>⭐⭐⭐ High</td>
+                        </tr>
+                        <tr>
+                            <td><strong>gRPC</strong></td>
+                            <td>Protocol Buffers (binary)</td>
+                            <td>HTTP/2</td>
+                            <td>Internal microservices</td>
+                            <td>⭐⭐⭐ High</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 8 — COMMON MISTAKES
+  ══════════════════════════════════════════ -->
+        <section id="s-mistakes">
+            <div class="section-label">Learn From Others' Pain</div>
+            <h2>Common Beginner Mistakes (and How to Fix Them)</h2>
+
+            <!-- Mistake 1 -->
+            <h3>Mistake 1 — Not setting a timeout</h3>
+            <p>Without a timeout, your program can hang forever if the server is slow or down.</p>
+            <div class="mistake-grid">
+                <div class="mistake-box bad">
+                    <div class="mistake-box-header">❌ Wrong</div>
+                    <pre><span class="kw">import</span> requests
+<span class="cm"># No timeout — could hang forever</span>
+response = requests.<span class="fn">get</span>(<span class="st">"https://api.example.com/data"</span>)</pre>
+                </div>
+                <div class="mistake-box good">
+                    <div class="mistake-box-header">✅ Right</div>
+                    <pre><span class="kw">import</span> requests
+<span class="cm"># Always set a timeout (seconds)</span>
+response = requests.<span class="fn">get</span>(<span class="st">"https://api.example.com/data"</span>, timeout=<span class="nu">10</span>)</pre>
+                </div>
+            </div>
+
+            <!-- Mistake 2 -->
+            <h3>Mistake 2 — Ignoring HTTP error codes</h3>
+            <p><code>requests.get()</code> does NOT raise an error for 404 or 500 responses. You must check manually.
+            </p>
+            <div class="mistake-grid">
+                <div class="mistake-box bad">
+                    <div class="mistake-box-header">❌ Wrong</div>
+                    <pre><span class="cm"># A 404 or 500 response silently continues here</span>
+response = requests.<span class="fn">get</span>(url)
+data = response.<span class="fn">json</span>()  <span class="cm"># May crash or return error JSON</span></pre>
+                </div>
+                <div class="mistake-box good">
+                    <div class="mistake-box-header">✅ Right</div>
+                    <pre>response = requests.<span class="fn">get</span>(url, timeout=<span class="nu">5</span>)
+response.<span class="fn">raise_for_status</span>()  <span class="cm"># Raises exception on 4xx/5xx</span>
+data = response.<span class="fn">json</span>()  <span class="cm"># Safe to parse now</span></pre>
+                </div>
+            </div>
+
+            <!-- Mistake 3 -->
+            <h3>Mistake 3 — Hardcoding API keys in your code</h3>
+            <p>If you push your code to GitHub with an API key in it, bots will find it within seconds and abuse it.</p>
+            <div class="mistake-grid">
+                <div class="mistake-box bad">
+                    <div class="mistake-box-header">❌ Wrong (NEVER do this)</div>
+                    <pre><span class="cm"># This ends up on GitHub and your account gets hacked</span>
+api_key = <span class="st">"sk-live-abc123realkey456"</span>
+headers = {<span class="st">"Authorization"</span>: <span class="st">f"Bearer {api_key}"</span>}</pre>
+                </div>
+                <div class="mistake-box good">
+                    <div class="mistake-box-header">✅ Right — use environment variables</div>
+                    <pre><span class="kw">import</span> os
+<span class="cm"># Store in .env file (add .env to .gitignore!)</span>
+api_key = os.<span class="fn">getenv</span>(<span class="st">"OPENAI_API_KEY"</span>)
+headers = {<span class="st">"Authorization"</span>: <span class="st">f"Bearer {api_key}"</span>}</pre>
+                </div>
+            </div>
+
+            <!-- Mistake 4 -->
+            <h3>Mistake 4 — Using <code>data=</code> instead of <code>json=</code> for POST</h3>
+            <div class="mistake-grid">
+                <div class="mistake-box bad">
+                    <div class="mistake-box-header">❌ Wrong</div>
+                    <pre><span class="cm"># data= sends form-encoded, not JSON!</span>
+<span class="cm"># Server receives "name=Alice&age=25" not JSON</span>
+requests.<span class="fn">post</span>(url, data={<span class="st">"name"</span>: <span class="st">"Alice"</span>})</pre>
+                </div>
+                <div class="mistake-box good">
+                    <div class="mistake-box-header">✅ Right</div>
+                    <pre><span class="cm"># json= serializes the dict to JSON AND</span>
+<span class="cm"># sets Content-Type: application/json automatically</span>
+requests.<span class="fn">post</span>(url, json={<span class="st">"name"</span>: <span class="st">"Alice"</span>})</pre>
+                </div>
+            </div>
+
+            <!-- Mistake 5 -->
+            <h3>Mistake 5 — Not handling rate limits</h3>
+            <p>Most APIs limit how many requests you can make per minute/hour. If you exceed the limit, you'll get a
+                <code>429 Too Many Requests</code> error. If your code loops and calls an API without delays, you can
+                burn through your quota instantly.</p>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Python</span>
+                    <span class="code-desc">Handling rate limits with exponential backoff</span>
+                </div>
+                <pre><span class="kw">import</span> requests
+<span class="kw">import</span> time
+
+<span class="kw">def</span> <span class="fn">api_call_with_retry</span>(url, max_retries=<span class="nu">3</span>):
+    <span class="kw">for</span> attempt <span class="kw">in</span> <span class="fn">range</span>(max_retries):
+        response = requests.<span class="fn">get</span>(url, timeout=<span class="nu">10</span>)
+
+        <span class="kw">if</span> response.status_code == <span class="nu">429</span>:  <span class="cm"># Rate limited</span>
+            wait_time = <span class="nu">2</span> ** attempt       <span class="cm"># 1s, 2s, 4s — exponential backoff</span>
+            <span class="kw">print</span>(<span class="st">f"Rate limited. Waiting {wait_time}s before retry..."</span>)
+            time.<span class="fn">sleep</span>(wait_time)
+            <span class="kw">continue</span>
+
+        response.<span class="fn">raise_for_status</span>()
+        <span class="kw">return</span> response.<span class="fn">json</span>()
+
+    <span class="kw">raise</span> <span class="fn">Exception</span>(<span class="st">"Max retries exceeded"</span>)</pre>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 9 — MISSING CONCEPTS
+  ══════════════════════════════════════════ -->
+        <section id="s-concepts">
+            <div class="section-label">Gaps Filled</div>
+            <h2>Missing Pieces Every Beginner Needs to Know</h2>
+
+            <p>These are the concepts that aren't always in beginner tutorials but will bite you when you start using
+                real APIs.</p>
+
+            <h3>🔑 Authentication — Proving who you are</h3>
+            <p>Most real APIs require authentication. There are three common patterns:</p>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Python</span>
+                    <span class="code-desc">The 3 most common API auth patterns</span>
+                </div>
+                <pre><span class="kw">import</span> requests
+
+<span class="cm"># ── Pattern 1: API Key in a header (most common) ──────────────────────────────</span>
+headers = {<span class="st">"Authorization"</span>: <span class="st">"Bearer YOUR_API_KEY"</span>}
+response = requests.<span class="fn">get</span>(<span class="st">"https://api.example.com/data"</span>, headers=headers)
+
+<span class="cm"># ── Pattern 2: API Key as a query parameter ────────────────────────────────────</span>
+params = {<span class="st">"api_key"</span>: <span class="st">"YOUR_API_KEY"</span>}
+response = requests.<span class="fn">get</span>(<span class="st">"https://api.example.com/data"</span>, params=params)
+<span class="cm"># This appends: https://api.example.com/data?api_key=YOUR_API_KEY</span>
+
+<span class="cm"># ── Pattern 3: Basic Auth (username + password encoded) ───────────────────────</span>
+response = requests.<span class="fn">get</span>(
+    <span class="st">"https://api.example.com/data"</span>,
+    auth=(<span class="st">"your_username"</span>, <span class="st">"your_password"</span>)   <span class="cm"># requests handles encoding</span>
+)</pre>
+            </div>
+
+            <h3>📄 Pagination — APIs don't return everything at once</h3>
+            <p>An API returning "all jobs" might have 10,000 results. APIs return data in pages (e.g., 20 results at a
+                time). You must loop to get all pages.</p>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Python</span>
+                    <span class="code-desc">Fetching all pages from a paginated API</span>
+                </div>
+                <pre><span class="kw">import</span> requests
+
+<span class="kw">def</span> <span class="fn">fetch_all_pages</span>(base_url):
+    all_results = []   <span class="cm"># We'll collect all items here</span>
+    page = <span class="nu">1</span>
+
+    <span class="kw">while</span> <span class="kw">True</span>:
+        <span class="cm"># Most APIs accept a "page" or "offset" parameter</span>
+        response = requests.<span class="fn">get</span>(base_url, params={<span class="st">"page"</span>: page, <span class="st">"per_page"</span>: <span class="nu">20</span>}, timeout=<span class="nu">10</span>)
+        response.<span class="fn">raise_for_status</span>()
+        data = response.<span class="fn">json</span>()
+
+        items = data.<span class="fn">get</span>(<span class="st">"results"</span>, [])
+
+        <span class="kw">if</span> <span class="kw">not</span> items:    <span class="cm"># Empty page = we've reached the end</span>
+            <span class="kw">break</span>
+
+        all_results.<span class="fn">extend</span>(items)   <span class="cm"># Add this page's items to our collection</span>
+        page += <span class="nu">1</span>
+
+    <span class="kw">return</span> all_results</pre>
+            </div>
+
+            <h3>🌍 Query Parameters vs Path Parameters</h3>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Python</span>
+                    <span class="code-desc">Two ways to pass parameters to an API</span>
+                </div>
+                <pre><span class="kw">import</span> requests
+
+<span class="cm"># ── Path parameter: identifies a specific resource ────────────────────────────</span>
+<span class="cm"># The ID is embedded directly in the URL path</span>
+<span class="cm"># Use when: fetching a specific single item</span>
+response = requests.<span class="fn">get</span>(<span class="st">"https://api.example.com/jobs/42"</span>)
+<span class="cm">#                                                       ^^ job ID 42</span>
+
+<span class="cm"># ── Query parameter: filters or options for a collection ──────────────────────</span>
+<span class="cm"># Appended after ? in the URL</span>
+<span class="cm"># Use when: searching, filtering, sorting a list of items</span>
+params = {
+    <span class="st">"location"</span>: <span class="st">"Hyderabad"</span>,
+    <span class="st">"experience"</span>: <span class="st">"0-2"</span>,
+    <span class="st">"skills"</span>: <span class="st">"python"</span>
+}
+<span class="cm"># requests converts this dict to: ?location=Hyderabad&experience=0-2&skills=python</span>
+response = requests.<span class="fn">get</span>(<span class="st">"https://api.example.com/jobs"</span>, params=params)</pre>
+            </div>
+
+            <h3>🔒 Environment Variables — Keeping secrets safe</h3>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Terminal + Python</span>
+                    <span class="code-desc">Using python-dotenv to manage secrets safely</span>
+                </div>
+                <pre><span class="cm"># Step 1: Install dotenv</span>
+pip install python-dotenv
+
+<span class="cm"># Step 2: Create a .env file in your project root (NOT committed to git!)</span>
+<span class="cm"># .env file contents:</span>
+<span class="cm"># OPENAI_API_KEY=sk-...your-real-key...</span>
+<span class="cm"># WEATHER_API_KEY=abc123...</span>
+
+<span class="cm"># Step 3: Add .env to .gitignore</span>
+<span class="cm"># echo ".env" >> .gitignore</span>
+
+<span class="cm"># Step 4: Load in Python</span>
+<span class="kw">from</span> dotenv <span class="kw">import</span> load_dotenv
+<span class="kw">import</span> os
+
+<span class="fn">load_dotenv</span>()  <span class="cm"># Reads .env file and loads variables into the environment</span>
+
+api_key = os.<span class="fn">getenv</span>(<span class="st">"OPENAI_API_KEY"</span>)  <span class="cm"># Now safely accessed</span>
+
+<span class="kw">if</span> <span class="kw">not</span> api_key:
+    <span class="kw">raise</span> <span class="fn">ValueError</span>(<span class="st">"OPENAI_API_KEY not found in environment"</span>)</pre>
+            </div>
+
+            <h3>📋 Reading API Documentation</h3>
+            <p>Every API has documentation. Here's how to read it efficiently:</p>
+            <ol class="steps">
+                <li>Find the <strong>Base URL</strong> — this is the root all endpoints share (e.g.,
+                    <code>https://api.example.com/v2</code>)</li>
+                <li>Find the <strong>Authentication section</strong> — how do you get an API key? Where does it go?</li>
+                <li>Find the endpoint you need — what URL, what method (GET/POST/etc.)?</li>
+                <li>Check <strong>required parameters</strong> vs optional ones — required means you must include them
+                    or you'll get an error</li>
+                <li>Look at the <strong>example response</strong> — this tells you the JSON structure so you know how to
+                    parse it</li>
+                <li>Check the <strong>rate limits</strong> — how many calls can you make per minute/hour/day?</li>
+            </ol>
+
+            <div class="callout tip">
+                <div class="callout-title"><span class="callout-icon">🛠️</span> Free Learning Tool: Postman</div>
+                <p>Before writing Python code, test your API calls in <strong>Postman</strong> (free). It lets you send
+                    requests visually, see the response, and get auto-generated Python code. This is how most
+                    professional developers prototype API integrations.</p>
+            </div>
+
+            <h3>⚡ Async API Calls — Handling many calls efficiently</h3>
+            <p>When you need to make dozens or hundreds of API calls, doing them one at a time is very slow. Python's
+                <code>httpx</code> library supports async requests:</p>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Python</span>
+                    <span class="code-desc">async_api.py — Making multiple API calls concurrently — pip install
+                        httpx</span>
+                </div>
+                <pre><span class="kw">import</span> asyncio
+<span class="kw">import</span> httpx  <span class="cm"># pip install httpx — like requests but async-friendly</span>
+
+<span class="kw">async def</span> <span class="fn">fetch_one</span>(client, user_id):
+    <span class="st">"""Fetch a single user asynchronously."""</span>
+    url = <span class="st">f"https://jsonplaceholder.typicode.com/users/{user_id}"</span>
+    response = <span class="kw">await</span> client.<span class="fn">get</span>(url)
+    response.<span class="fn">raise_for_status</span>()
+    <span class="kw">return</span> response.<span class="fn">json</span>()
+
+<span class="kw">async def</span> <span class="fn">fetch_all_users</span>():
+    <span class="st">"""Fetch 10 users concurrently instead of one by one."""</span>
+    <span class="kw">async with</span> httpx.<span class="fn">AsyncClient</span>(timeout=<span class="nu">10</span>) <span class="kw">as</span> client:
+        <span class="cm"># Create tasks for all 10 users at the same time</span>
+        tasks = [<span class="fn">fetch_one</span>(client, i) <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">1</span>, <span class="nu">11</span>)]
+
+        <span class="cm"># Run them all concurrently and wait for all to finish</span>
+        users = <span class="kw">await</span> asyncio.<span class="fn">gather</span>(*tasks)
+
+    <span class="kw">return</span> users
+
+<span class="cm"># Sequential = ~10 seconds. Concurrent = ~1 second. Same result!</span>
+users = asyncio.<span class="fn">run</span>(<span class="fn">fetch_all_users</span>())
+<span class="kw">print</span>(<span class="st">f"Fetched {len(users)} users"</span>)</pre>
+            </div>
+        </section>
+
+
+        <!-- ══════════════════════════════════════════
+       SECTION 10 — CHEAT SHEET
+  ══════════════════════════════════════════ -->
+        <section id="s-cheatsheet">
+            <div class="section-label">Reference</div>
+            <h2>Quick-Reference Cheat Sheet</h2>
+
+            <div class="code-wrap">
+                <div class="code-header">
+                    <span class="code-lang">Python</span>
+                    <span class="code-desc">api_cheatsheet.py — Copy this into every project</span>
+                </div>
+                <pre><span class="kw">import</span> requests
+<span class="kw">import</span> os
+<span class="kw">from</span> dotenv <span class="kw">import</span> load_dotenv
+
+<span class="fn">load_dotenv</span>()
+
+BASE_URL = <span class="st">"https://api.example.com"</span>
+API_KEY  = os.<span class="fn">getenv</span>(<span class="st">"MY_API_KEY"</span>)
+
+HEADERS = {
+    <span class="st">"Authorization"</span>: <span class="st">f"Bearer {API_KEY}"</span>,
+    <span class="st">"Content-Type"</span>:  <span class="st">"application/json"</span>,
+    <span class="st">"Accept"</span>:        <span class="st">"application/json"</span>,
+}
+
+<span class="cm"># ── GET: Fetch a resource ──────────────────────────────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">get_resource</span>(resource_id, **filters):
+    response = requests.<span class="fn">get</span>(
+        <span class="st">f"{BASE_URL}/resources/{resource_id}"</span>,
+        headers=HEADERS,
+        params=filters,   <span class="cm"># Optional query params: ?key=val</span>
+        timeout=<span class="nu">10</span>
+    )
+    response.<span class="fn">raise_for_status</span>()
+    <span class="kw">return</span> response.<span class="fn">json</span>()
+
+<span class="cm"># ── POST: Create a resource ────────────────────────────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">create_resource</span>(data: dict):
+    response = requests.<span class="fn">post</span>(
+        <span class="st">f"{BASE_URL}/resources"</span>,
+        headers=HEADERS,
+        json=data,        <span class="cm"># Auto-serialises dict to JSON body</span>
+        timeout=<span class="nu">10</span>
+    )
+    response.<span class="fn">raise_for_status</span>()   <span class="cm"># Expect 201 Created</span>
+    <span class="kw">return</span> response.<span class="fn">json</span>()
+
+<span class="cm"># ── PATCH: Update part of a resource ──────────────────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">update_resource</span>(resource_id, changes: dict):
+    response = requests.<span class="fn">patch</span>(
+        <span class="st">f"{BASE_URL}/resources/{resource_id}"</span>,
+        headers=HEADERS,
+        json=changes,
+        timeout=<span class="nu">10</span>
+    )
+    response.<span class="fn">raise_for_status</span>()
+    <span class="kw">return</span> response.<span class="fn">json</span>()
+
+<span class="cm"># ── DELETE: Remove a resource ──────────────────────────────────────────────────</span>
+<span class="kw">def</span> <span class="fn">delete_resource</span>(resource_id):
+    response = requests.<span class="fn">delete</span>(
+        <span class="st">f"{BASE_URL}/resources/{resource_id}"</span>,
+        headers=HEADERS,
+        timeout=<span class="nu">10</span>
+    )
+    response.<span class="fn">raise_for_status</span>()   <span class="cm"># Expect 204 No Content</span>
+    <span class="kw">return</span> <span class="kw">True</span></pre>
+            </div>
+
+            <h3>Status Code Quick Reference</h3>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Code</th>
+                            <th>Meaning</th>
+                            <th>What to do</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>200</strong></td>
+                            <td>OK</td>
+                            <td>Parse the response body</td>
+                        </tr>
+                        <tr>
+                            <td><strong>201</strong></td>
+                            <td>Created</td>
+                            <td>Parse the newly created resource</td>
+                        </tr>
+                        <tr>
+                            <td><strong>204</strong></td>
+                            <td>No Content</td>
+                            <td>Success, but no body to parse (common for DELETE)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>400</strong></td>
+                            <td>Bad Request</td>
+                            <td>Fix your request body or parameters — check API docs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>401</strong></td>
+                            <td>Unauthorized</td>
+                            <td>Check your API key — missing or wrong</td>
+                        </tr>
+                        <tr>
+                            <td><strong>403</strong></td>
+                            <td>Forbidden</td>
+                            <td>Key is valid but you don't have permission for this action</td>
+                        </tr>
+                        <tr>
+                            <td><strong>404</strong></td>
+                            <td>Not Found</td>
+                            <td>Wrong URL or the resource doesn't exist</td>
+                        </tr>
+                        <tr>
+                            <td><strong>429</strong></td>
+                            <td>Too Many Requests</td>
+                            <td>Back off and retry after a delay</td>
+                        </tr>
+                        <tr>
+                            <td><strong>500</strong></td>
+                            <td>Server Error</td>
+                            <td>Not your fault — retry later or contact the provider</td>
+                        </tr>
+                        <tr>
+                            <td><strong>503</strong></td>
+                            <td>Service Unavailable</td>
+                            <td>API is down — retry with exponential backoff</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Public APIs to Practice With (No Key Required)</h3>
+            <div class="tbl-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>API</th>
+                            <th>What it does</th>
+                            <th>URL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>JSONPlaceholder</strong></td>
+                            <td>Fake REST API for testing</td>
+                            <td><code>jsonplaceholder.typicode.com</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Open-Meteo</strong></td>
+                            <td>Free weather API, no key needed</td>
+                            <td><code>open-meteo.com/v1/forecast</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>REST Countries</strong></td>
+                            <td>Country info (population, flag, etc.)</td>
+                            <td><code>restcountries.com/v3.1</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dog CEO</strong></td>
+                            <td>Random dog images — great for testing</td>
+                            <td><code>dog.ceo/api</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>GitHub API</strong></td>
+                            <td>Repos, users, issues (limited without key)</td>
+                            <td><code>api.github.com</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="callout tip">
+                <div class="callout-title"><span class="callout-icon">🚀</span> Your Next Steps</div>
+                <p>
+                    <strong>1.</strong> Run the hello_api.py example right now — seeing it work makes everything
+                    click.<br>
+                    <strong>2.</strong> Add a real API to HireHub (e.g., email notifications via SendGrid's free
+                    tier).<br>
+                    <strong>3.</strong> Build a small script that fetches job-related data (e.g., GitHub jobs, or news
+                    about tech hiring) — it's a great portfolio addition.<br>
+                    <strong>4.</strong> Read one real API's documentation end-to-end (GitHub or OpenWeatherMap are
+                    excellent for beginners).
+                </p>
+            </div>
+        </section>
+
+        <hr class="divider" />
+
+        <div class="guide-footer">
+            <p>Built for developers learning Python APIs from scratch · Cover REST → GraphQL → Webhooks → SDKs → SOAP →
+                gRPC in that order · You've got this. 🐍</p>
+        </div>
+
+    </div>
+</body>
+
+</html>
